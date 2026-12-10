@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.mahadaratmed.mahadarat",
+      "sha256_cert_fingerprints": [
+        "AD:7F:4A:66:46:AD:06:E0:66:2C:F3:38:A9:19:B4:5F:89:5D:28:80:A7:45:16:DE:D7:20:FE:B0:E7:A3:5E:FE"
+      ]
+    }
+  }
+]
