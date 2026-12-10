@@ -1,5 +1,181 @@
-<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8">
-<title>محاضرات كلية الطب والجراحة</title>
-<meta http-equiv="refresh" content="0; url=/mahadarat/">
-<body style="font-family:system-ui;background:#F1F5F2;color:#12211E;display:grid;place-items:center;height:100vh;margin:0">
-<p>التطبيق على <a href="/mahadarat/" style="color:#0E6A5F">/mahadarat/</a></p></body></html>
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Medoria — الحقيبة الطبية | حمّل التطبيق</title>
+<meta name="description" content="Medoria — الحقيبة الطبية: محاضرات كلية الطب والجراحة في تطبيق واحد. حمّل الـAPK، واقرأ المحاضرات وبحث فيها بدون إنترنت.">
+<meta name="theme-color" content="#012E72">
+<link rel="icon" href="assets/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:title" content="Medoria — الحقيبة الطبية">
+<meta property="og:description" content="محاضرات كلية الطب والجراحة في تطبيق واحد. تنزّلها مرة، وتقرأها بعدها بدون إنترنت.">
+<meta property="og:image" content="assets/logo-lockup.svg">
+<meta property="og:type" content="website">
+<style>
+@font-face{font-family:'PlexAr';src:url('assets/plex-arabic-400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'PlexAr';src:url('assets/plex-arabic-700.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'MSym';src:url('assets/material-symbols-4.woff2') format('woff2');font-display:block}
+:root{
+  --navy:#012E72; --navy-2:#0A3E8C; --teal:#02A0B9; --teal-soft:#DCF1F6;
+  --ink:#12203A; --ink-2:#4A5A73; --line:#E2E8F0; --bg:#F6F8FB; --card:#FFFFFF;
+  --r:24px; --r-sm:16px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'PlexAr',-apple-system,'Segoe UI',Roboto,Tahoma,sans-serif;font-weight:400;line-height:1.75;font-size:17px}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--navy);text-decoration:none}
+.wrap{width:100%;max-width:760px;margin:0 auto;padding:0 20px}
+.ic svg{width:22px;height:22px;fill:currentColor;display:block}
+.btn svg{width:24px;height:24px;fill:currentColor}
+.ms{font-family:'MSym';font-weight:400;font-size:26px;line-height:1;font-variation-settings:'FILL' 1,'wght' 500,'opsz' 24;font-feature-settings:'liga'}
+
+/* hero */
+header.hero{background:var(--navy);color:#fff;padding:34px 0 0;position:relative;overflow:hidden}
+header.hero::after{content:"";position:absolute;inset:auto -20% -60% -20%;height:220px;background:radial-gradient(60% 100% at 50% 0%,rgba(2,160,185,.45),transparent 70%);pointer-events:none}
+.brand{display:flex;align-items:center;gap:12px;justify-content:center}
+.brand img{width:64px;height:64px;border-radius:18px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.brand .n{font-size:30px;font-weight:700;letter-spacing:.3px;line-height:1.1}
+.brand .n small{display:block;font-size:15px;font-weight:400;color:#B9D7E8;letter-spacing:0}
+h1{font-size:26px;line-height:1.5;margin:22px 0 8px;text-align:center;font-weight:700}
+h1 span{color:#7FE0EE}
+.lead{margin:0 auto 26px;max-width:30ch;text-align:center;color:#D7E5F2;font-size:17px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--teal);color:#04202B;font-weight:700;font-size:19px;padding:17px 24px;border-radius:20px;box-shadow:0 10px 26px rgba(2,160,185,.35);transition:transform .12s ease,box-shadow .12s ease}
+.btn:active{transform:translateY(1px);box-shadow:0 6px 16px rgba(2,160,185,.3)}
+.btn .ms{font-size:24px}
+.meta{text-align:center;color:#A9C4DC;font-size:14px;margin:12px 0 0}
+.meta b{color:#fff;font-weight:700}
+.alt{display:block;text-align:center;color:#9FE3EF;font-size:15px;margin:14px 0 0;padding-bottom:26px;text-decoration:underline;text-underline-offset:4px}
+.alt:hover{color:#fff}
+
+section{padding:40px 0 0}
+h2{font-size:21px;margin:0 0 4px;font-weight:700}
+.sub{color:var(--ink-2);font-size:15px;margin:0 0 18px}
+
+/* screens */
+.shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:4px 20px 18px;margin:0 -20px}
+.shots figure{margin:0;flex:0 0 auto;width:210px;scroll-snap-align:center}
+.shots img{width:210px;height:auto;border-radius:22px;box-shadow:0 8px 24px rgba(18,32,58,.16);border:1px solid var(--line);background:#fff}
+.shots figcaption{text-align:center;font-size:13.5px;color:var(--ink-2);margin-top:8px}
+
+/* install */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 18px 6px}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{position:relative;padding:0 44px 16px 0;counter-increment:s;font-size:16px}
+.steps li::before{content:counter(s);position:absolute;right:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--teal-soft);color:var(--navy);font-weight:700;font-size:15px;display:grid;place-items:center}
+.steps li b{font-weight:700}
+.note{background:#FFF6E6;border:1px solid #F3DFB8;border-radius:var(--r-sm);padding:14px 16px;font-size:15px;margin:2px 0 18px}
+.note b{display:block;margin-bottom:2px}
+
+/* subjects */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sc{background:var(--card);border:1px solid var(--line);border-radius:var(--r-sm);padding:14px;display:flex;gap:10px;align-items:flex-start}
+.sc .ic{flex:0 0 auto;width:42px;height:42px;border-radius:13px;background:#EAF1FB;color:var(--navy);display:grid;place-items:center}
+.sc b{display:block;font-size:16px;line-height:1.4}
+.sc small{color:var(--ink-2);font-size:12.5px;display:block;line-height:1.5}
+
+/* feature rows */
+.feat{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:var(--r-sm);padding:15px;margin-bottom:10px}
+.feat .ic{flex:0 0 auto;width:42px;height:42px;border-radius:13px;background:var(--teal-soft);color:#066B7D;display:grid;place-items:center}
+.feat b{display:block;font-size:16px}
+.feat p{margin:0;color:var(--ink-2);font-size:15px}
+
+footer{margin-top:44px;background:var(--navy);color:#C7D8E8;padding:28px 0 34px;font-size:14px}
+footer .brand{margin-bottom:14px}
+footer .brand img{width:46px;height:46px;border-radius:13px;box-shadow:none}
+footer .brand .n{font-size:20px}
+footer .brand .n small{font-size:12.5px}
+footer a{color:#9FE3EF;text-decoration:underline;text-underline-offset:3px}
+footer p{margin:6px 0}
+footer .fine{color:#8FA9C4;font-size:12.5px;line-height:1.7;margin-top:14px}
+@media (max-width:380px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand">
+      <img src="assets/logo-mark-rounded.svg" alt="شعار Medoria" width="64" height="64">
+      <div class="n">Medoria<small>الحقيبة الطبية</small></div>
+    </div>
+    <h1>محاضرات كلية الطب والجراحة، <span>في تطبيق واحد</span></h1>
+    <p class="lead">تنزّل المحاضرة مرة واحدة، وتقرأها بعد كده بدون إنترنت.</p>
+    <a class="btn" href="/mahadarat/medoria.apk" download>
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+      حمّل التطبيق الآن
+    </a>
+    <p class="meta">الإصدار <b>1.2</b> · <b>472 ك.ب</b> · أندرويد 6 وأحدث</p>
+    <a class="alt" href="/mahadarat/">أو افتحه في المتصفح على طول</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <h2>شكله من جوّه</h2>
+    <p class="sub">صور من التطبيق الحقيقي، مش تصميم.</p>
+    <div class="shots">
+      <figure><img src="assets/s1-home.webp" width="390" height="844" loading="lazy" decoding="async" alt="الصفحة الرئيسية وفيها المواد الأربعة"><figcaption>الرئيسية</figcaption></figure>
+      <figure><img src="assets/s2-subject.webp" width="390" height="844" loading="lazy" decoding="async" alt="صفحة مادة الباطنية وقائمة المحاضرات"><figcaption>محاضرات المادة</figcaption></figure>
+      <figure><img src="assets/s4-reader.webp" width="390" height="844" loading="lazy" decoding="async" alt="قراءة محاضرة الأطفال داخل التطبيق"><figcaption>قراءة المحاضرة</figcaption></figure>
+      <figure><img src="assets/s5-search.webp" width="390" height="844" loading="lazy" decoding="async" alt="البحث داخل نصوص المحاضرات"><figcaption>البحث في النص</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>تركّبه في تلفونك إزاي</h2>
+    <p class="sub">خمس خطوات، وبياخد أقل من دقيقة.</p>
+    <div class="card">
+      <ol class="steps">
+        <li><b>اضغط زر التحميل</b> فوق. الملف بينزل في مجلد التنزيلات.</li>
+        <li>لو المتصفح قال «الملف ممكن يضر جهازك»، اختار <b>تنزيل على أي حال</b>.</li>
+        <li>افتح الملف من الإشعار أو من مجلد التنزيلات.</li>
+        <li>لو ظهرت رسالة إن التلفون ما بيسمح بتثبيت تطبيقات من مصدر مجهول، اضغط <b>الإعدادات</b> وسمح للمتصفح، وبعدها ارجع للتثبيت.</li>
+        <li>لو Play Protect قال «تطبيق غير معروف»، اضغط <b>مزيد من التفاصيل</b> وبعدها <b>تثبيت على أي حال</b>. التطبيق بيفتح على طول بعد كده.</li>
+      </ol>
+    </div>
+    <div class="note">
+      <b>رسالة Play Protect دي طبيعية</b>
+      التطبيق مش منزّل من Google Play، فجوجل ما عندها سجل ليه. الرسالة معناها «ما نعرفه»، مش «فيه فيروس». لو ما ارتحت، افحص الملف أو اسأل قبل ما تثبته.
+    </div>
+    <p class="sub" style="margin:0">بتفتح من آيفون؟ الـAPK بتاع أندرويد ما بيتركب على iOS. استخدم زر «افتحه في المتصفح» وأضفه للشاشة الرئيسية.</p>
+  </section>
+
+  <section>
+    <h2>المواد اللي فيها</h2>
+    <p class="sub">أربع مواد، كلية الطب والجراحة.</p>
+    <div class="grid">
+      <div class="sc"><span class="ic"><span class="ms">&#xF805;</span></span><span><b>الباطنية</b><small>Internal Medicine</small></span></div>
+      <div class="sc"><span class="ic"><span class="ms">&#xEB41;</span></span><span><b>الأطفال</b><small>Pediatrics</small></span></div>
+      <div class="sc"><span class="ic"><span class="ms">&#xF5F1;</span></span><span><b>النساء والتوليد</b><small>Obstetrics and Gynaecology</small></span></div>
+      <div class="sc"><span class="ic"><span class="ms">&#xE131;</span></span><span><b>الجراحة العامة</b><small>General Surgery</small></span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>بيشتغل بدون إنترنت</h2>
+    <p class="sub">لأن الشبكة في السودان ما بتساعد.</p>
+    <div class="feat"><span class="ic"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg></span><div><b>نزّل المحاضرة مرة</b><p>بعد التحميل بتفضل محفوظة في تلفونك، وتفتحها في أي وقت.</p></div></div>
+    <div class="feat"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg></span><div><b>البحث بيشتغل أوفلاين</b><p>بتدور في نصوص المحاضرات المحمّلة بدون إنترنت.</p></div></div>
+    <div class="feat"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 0 0-9 9v7c0 1.1.9 2 2 2h3v-8H5v-1a7 7 0 1 1 14 0v1h-3v8h3c1.1 0 2-.9 2-2v-7a9 9 0 0 0-9-9z"/></svg></span><div><b>صوت وكمان PDF وسلايدات</b><p>المحاضرات الصوتية بتشتغل أوفلاين زي غيرها.</p></div></div>
+    <div class="feat"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg></span><div><b>الطلبة يضيفوا، والمشرف يوافق</b><p>أي طالب يقدر يرفع محاضرة، وما بتظهرش للناس غير بعد موافقة المشرف.</p></div></div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="brand">
+      <img src="assets/logo-mark-rounded.svg" alt="" width="46" height="46">
+      <div class="n">Medoria<small>الحقيبة الطبية</small></div>
+    </div>
+    <p><a href="/mahadarat/">افتح التطبيق في المتصفح</a></p>
+    <p><a href="/mahadarat/medoria.apk" download>تحميل الـAPK (472 ك.ب)</a></p>
+    <p class="fine">المحاضرات المعروضة حالياً نماذج بترخيص مفتوح (CC BY-SA)، وبتتبدل بمحاضرات الدكاترة بعد ما ناخد إذنهم. © 2026 Medoria</p>
+  </div>
+</footer>
+
+</body>
+</html>
