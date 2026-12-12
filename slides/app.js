@@ -352,6 +352,22 @@
   /* ---------- share target handoff ---------- */
   async function intake() {
     var q = new URLSearchParams(location.search);
+
+    // launched from the Android wrapper with a video shared into it
+    if (q.get('native') === '1') {
+      var size = parseInt(q.get('size') || '0', 10) || 0;
+      var nm = q.get('name') || 'video.mp4';
+      state.file = { name: nm, size: size, type: 'video/mp4' };
+      state.url = 'https://mahadarat-med.github.io/slides/__shared.mp4';
+      $('fname').textContent = nm;
+      $('fmeta').textContent = (size ? fmtMB(size) + ' ميجا · فيديو' : 'فيديو مشارك');
+      $('picked').hidden = false;
+      $('startRow').hidden = false;
+      history.replaceState(null, '', location.pathname);
+      run();
+      return;
+    }
+
     if (q.get('share') !== '1') return;
     try {
       var f = await idbGet('pending');
