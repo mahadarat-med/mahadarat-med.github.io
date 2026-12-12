@@ -1,6 +1,6 @@
 {
   "name": "شرائح من الفيديو — ميدوريا",
-  "short_name": "شرائح الفيديو",
+  "short_name": "الشرائح",
   "description": "تطلّع الشرائح الحقيقية من فيديو المحاضرة، تحذف المتكرر، وتجمعها في PDF مرتّب. كل الشغل في جهازك.",
   "id": "/slides/",
   "lang": "ar",
@@ -11,11 +11,30 @@
   "orientation": "portrait",
   "background_color": "#F7F8FC",
   "theme_color": "#012E72",
-  "categories": ["education", "productivity", "utilities"],
+  "categories": [
+    "education",
+    "productivity",
+    "utilities"
+  ],
   "icons": [
-    { "src": "/mahadarat/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "/mahadarat/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "/mahadarat/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "/mahadarat/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/mahadarat/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/mahadarat/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ],
   "share_target": {
     "action": "/slides/share",
@@ -26,7 +45,13 @@
       "text": "text",
       "url": "url",
       "files": [
-        { "name": "video", "accept": ["video/*", "application/octet-stream"] }
+        {
+          "name": "video",
+          "accept": [
+            "video/*",
+            "application/octet-stream"
+          ]
+        }
       ]
     }
   }
