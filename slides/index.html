@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>شرائح من الفيديو — ميدوريا</title>
+<meta name="theme-color" content="#012E72">
+<meta name="description" content="اختار فيديو المحاضرة، والأداة تطلّع الشرائح الحقيقية وتحذف المكرر وتجمعها في PDF. كل الشغل في تلفونك.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="/mahadarat/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/mahadarat/icons/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<style>
+@font-face{font-family:'Plex Arabic';font-style:normal;font-weight:400;font-display:swap;
+  src:url('/mahadarat/fonts/plex-arabic-400.woff2') format('woff2');
+  unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;}
+@font-face{font-family:'Plex Arabic';font-style:normal;font-weight:700;font-display:swap;
+  src:url('/mahadarat/fonts/plex-arabic-700.woff2') format('woff2');
+  unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;}
+@font-face{font-family:'Plex Arabic';font-style:normal;font-weight:400;font-display:swap;
+  src:url('/mahadarat/fonts/plex-latin-400.woff2') format('woff2');
+  unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212;}
+@font-face{font-family:'Plex Arabic';font-style:normal;font-weight:700;font-display:swap;
+  src:url('/mahadarat/fonts/plex-latin-700.woff2') format('woff2');
+  unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212;}
+
+:root{
+  --navy:#012E72; --navy-2:#0A3588; --navy-3:#002D81;
+  --teal:#00666F; --teal-soft:#CFEFF4;
+  --surface:#F7F8FC; --card:#FFFFFF; --line:#E1E3ED;
+  --ink:#191C23; --ink-2:#44474F; --ink-3:#74777F;
+  --ok:#0F7A57; --warn:#8A4F0C; --danger:#B3261E; --danger-soft:#FBEBEC;
+  --r:16px; --tap:44px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Plex Arabic',system-ui,-apple-system,'Segoe UI',Roboto,Tahoma,sans-serif;
+  background:var(--surface); color:var(--ink);
+  -webkit-text-size-adjust:100%;
+  padding:16px 14px calc(28px + env(safe-area-inset-bottom));
+  line-height:1.6;
+}
+.wrap{max-width:560px;margin:0 auto}
+header{display:flex;align-items:center;gap:10px;margin:6px 0 18px}
+header img{width:40px;height:40px;border-radius:11px;box-shadow:0 4px 12px rgba(0,45,129,.18)}
+header h1{font-size:19px;margin:0;font-weight:700;letter-spacing:0}
+header p{margin:0;font-size:12.5px;color:var(--ink-3)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.card + .card{margin-top:12px}
+.lead{font-size:15px;color:var(--ink-2);margin:0 0 14px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:var(--tap);padding:0 18px;border-radius:14px;border:1px solid var(--line);
+  background:#fff;color:var(--ink);font:inherit;font-weight:700;font-size:15px;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;
+}
+.btn.primary{background:linear-gradient(180deg,#0A3588 0%,#002D81 100%);color:#fff;border-color:transparent;box-shadow:0 6px 16px rgba(0,45,129,.22)}
+.btn.ghost{background:#fff}
+.btn.danger{background:var(--danger-soft);color:var(--danger);border-color:#F0CFD2}
+.btn.block{width:100%}
+.btn[disabled]{opacity:.55;cursor:default}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn-row .btn{flex:1 1 auto}
+
+.drop{
+  border:2px dashed #C4C6D0;border-radius:var(--r);padding:22px 16px;text-align:center;
+  background:#fff;transition:border-color .15s,background .15s;
+}
+.drop.over{border-color:var(--teal);background:var(--teal-soft)}
+.drop .big{font-size:34px;line-height:1;margin-bottom:8px}
+.drop p{margin:0 0 12px;color:var(--ink-2);font-size:14px}
+.hint{font-size:12.5px;color:var(--ink-3);margin:10px 0 0;line-height:1.7}
+.hint b{color:var(--ink-2);font-weight:700}
+
+.file{display:flex;gap:10px;align-items:flex-start;background:#F1F3FA;border-radius:12px;padding:10px 12px;margin:12px 0 0}
+.file .nm{font-size:13.5px;font-weight:700;word-break:break-all}
+.file .mt{font-size:12px;color:var(--ink-3)}
+
+.prog{height:10px;border-radius:99px;background:#EBEEF7;overflow:hidden;margin:14px 0 8px}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#00666F,#0A3588);transition:width .25s linear}
+.prow{display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink-3)}
+.step{font-size:13.5px;color:var(--ink-2);margin:0}
+
+.stat{display:flex;gap:14px;flex-wrap:wrap;margin:0 0 12px}
+.stat div{font-size:13px;color:var(--ink-3)}
+.stat b{display:block;font-size:19px;color:var(--navy);font-weight:700;line-height:1.3}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin:14px 0 0}
+.grid figure{margin:0;position:relative;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.grid img{display:block;width:100%;height:auto}
+.grid figcaption{position:absolute;inset-inline-start:0;top:0;background:rgba(1,46,114,.82);color:#fff;font-size:11px;padding:1px 6px;border-end-end-radius:8px}
+
+.note{font-size:12.5px;color:var(--ink-3);margin:12px 0 0;line-height:1.75}
+.note b{color:var(--ink-2)}
+.err{background:#FDF3F2;border-color:#F0CFD2;color:#8C1D18}
+.err p{margin:0;font-size:13.5px}
+footer{text-align:center;font-size:11.5px;color:var(--ink-3);margin-top:22px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="/mahadarat/icons/icon-192.png" alt="">
+    <div>
+      <h1>شرائح من الفيديو</h1>
+      <p>من ميدوريا · بتشتغل في تلفونك بدون نت</p>
+    </div>
+  </header>
+
+  <!-- 1. اختيار الفيديو -->
+  <section class="card" id="pick">
+    <p class="lead">اختار فيديو المحاضرة، والأداة تطلّع الشرائح الحقيقية وتحذف المتكرر، وتجمعها في PDF مرتّب.</p>
+    <div class="drop" id="drop">
+      <div class="big">🎬</div>
+      <p>اسحب الفيديو هنا، ولا اختارو من التلفون</p>
+      <button class="btn primary block" id="pickBtn" type="button">اختار فيديو</button>
+      <input id="file" type="file" accept="video/*" hidden>
+    </div>
+    <p class="hint"><b>لحد ٢٠٠ ميجا.</b> الفيديو ما بيرفع للنت — كل الشغل جوّه تلفونك.</p>
+    <div id="picked" class="file" hidden>
+      <div>
+        <div class="nm" id="fname"></div>
+        <div class="mt" id="fmeta"></div>
+      </div>
+    </div>
+    <div class="btn-row" id="startRow" hidden>
+      <button class="btn primary" id="startBtn" type="button">ابدأ الاستخراج</button>
+      <button class="btn ghost" id="resetBtn" type="button">غيّر الفيديو</button>
+    </div>
+  </section>
+
+  <!-- 2. الشغل -->
+  <section class="card" id="run" hidden>
+    <p class="step" id="stepLabel">بنجهز الفيديو…</p>
+    <div class="prog"><i id="bar"></i></div>
+    <div class="prow"><span id="pct">0%</span><span id="eta"></span></div>
+    <div class="btn-row">
+      <button class="btn danger" id="cancelBtn" type="button">إلغاء</button>
+    </div>
+    <p class="note" id="runNote">سيب الشاشة مفتوحة. لو رجعت للتطبيق تاني، الشغل بيكمّل من وين وقف.</p>
+  </section>
+
+  <!-- 3. النتيجة -->
+  <section class="card" id="done" hidden>
+    <div class="stat">
+      <div><b id="nSlides">0</b>شريحة</div>
+      <div><b id="nDropped">0</b>مكررة انحذفت</div>
+      <div><b id="nSize">0</b>ميجا PDF</div>
+    </div>
+    <p class="lead" id="doneLead">الشرائح جاهزة، مرتّبة زي ما ظهرت في الفيديو.</p>
+    <div class="btn-row">
+      <button class="btn primary" id="dlBtn" type="button">تحميل PDF</button>
+      <button class="btn ghost" id="shareBtn" type="button" hidden>مشاركة</button>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="btn-row">
+      <button class="btn ghost" id="againBtn" type="button">فيديو تاني</button>
+    </div>
+  </section>
+
+  <!-- خطأ -->
+  <section class="card err" id="errBox" hidden>
+    <p id="errMsg"></p>
+    <div class="btn-row"><button class="btn ghost" id="errAgain" type="button">من الأول</button></div>
+  </section>
+
+  <footer>ميدوريا · الشرائح بتتجمّع في جهازك، ما بتطلع منه.</footer>
+</div>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
