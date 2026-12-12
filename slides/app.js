@@ -371,5 +371,27 @@
       navigator.serviceWorker.register('sw.js').catch(function () {});
     });
   }
+
+  /* install button: one tap instead of hunting Chrome's menu */
+  var deferredPrompt = null;
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    deferredPrompt = e;
+    var b = document.getElementById('installBtn');
+    if (b) b.hidden = false;
+  });
+  window.addEventListener('appinstalled', function () {
+    var b = document.getElementById('installBtn');
+    if (b) b.hidden = true;
+  });
+  var ib = document.getElementById('installBtn');
+  if (ib) ib.addEventListener('click', function () {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    var p = deferredPrompt;
+    deferredPrompt = null;
+    ib.hidden = true;
+    p.userChoice.then(function () {}).catch(function () {});
+  });
   intake();
 })();
