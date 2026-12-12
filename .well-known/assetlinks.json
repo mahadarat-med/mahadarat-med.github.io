@@ -10,5 +10,17 @@
         "AD:7F:4A:66:46:AD:06:E0:66:2C:F3:38:A9:19:B4:5F:89:5D:28:80:A7:45:16:DE:D7:20:FE:B0:E7:A3:5E:FE"
       ]
     }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.mahadaratmed.slides",
+      "sha256_cert_fingerprints": [
+        "21:77:29:2A:A3:93:AE:C5:3F:5C:BB:A2:E0:3F:82:A1:9E:32:27:85:DA:A1:DD:AC:F8:1F:02:9B:B9:E6:39:FB"
+      ]
+    }
   }
 ]
