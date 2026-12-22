@@ -7,7 +7,7 @@ export async function onRequest(context) {
   return new Response(null, {
     status: 302,
     headers: {
-      'Location': 'https://mahadarat-med.github.io/mahadarat/medoria.apk',
+      'Location': 'https://mahadarat.pages.dev/medoria.apk',
       'Cache-Control': 'no-store'
     }
   });
